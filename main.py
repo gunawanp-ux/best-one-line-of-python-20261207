@@ -3,6 +3,10 @@
 Writes one line of Python to /output/entry.txt: a quine, a program
 that prints its own source code. Run the line itself and it
 reproduces itself exactly.
+
+How it works: s holds a template of the whole line with %r and %% as
+placeholders; print(s % s) fills the template with itself, so the
+output is the line that produced it.
 """
 
 import os
